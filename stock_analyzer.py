@@ -13,11 +13,28 @@ def get_stock_info(ticker):
     print()
     
     # Historical price data (1 year)
-    hist = stock.history(period = "1y")
-    print("Past 1 year data:")
-    print(hist.head())
+    hist = stock.history(period="1y")
     
-    return hist
+    # Calculate annual return
+    start_price = hist['Close'].iloc[0]
+    end_price = hist['Close'].iloc[-1]
+    annual_return = (end_price - start_price) / start_price * 100
+    
+    # Calculate volatility (standard deviation of daily returns)
+    daily_returns = hist['Close'].pct_change().dropna()
+    volatility = daily_returns.std() * 100
+    
+    print(f"1-Year Return: {annual_return:.2f}%")
+    print(f"Daily Volatility: {volatility:.2f}%")
+    
+    if volatility < 1.5:
+        print("Stability: Low volatility (stable)")
+    elif volatility < 2.5:
+        print("Stability: Medium volatility")
+    else:
+        print("Stability: High volatility (risky)")
+    
+    return hist, daily_returns
 
 # Test
-hist = get_stock_info("NVDA")
+hist, daily_returns = get_stock_info("NVDA")
