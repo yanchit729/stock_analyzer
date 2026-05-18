@@ -36,5 +36,16 @@ def get_stock_info(ticker):
     
     return hist, daily_returns
 
+def plot_price(ticker, hist):
+    plt.figure(figsize=(12, 5))
+    plt.plot(hist.index, hist['Close'], color='blue', linewidth=1.5)
+    plt.title(f"{ticker} - 1 Year Price History")
+    plt.xlabel("Date")
+    plt.ylabel("Price (USD)")
+    plt.grid(True, alpha=0.3)
+    plt.tight_layout()
+    plt.show()
+
 # Test
 hist, daily_returns = get_stock_info("NVDA")
+plot_price("NVDA", hist)
